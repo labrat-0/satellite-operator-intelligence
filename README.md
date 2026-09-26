@@ -4,6 +4,14 @@ Who owns what in orbit. Get every satellite operator in the world with its **act
 
 Built on GCAT, the General Catalog of Artificial Space Objects by Jonathan McDowell (planet4589.org), downloaded fresh on every run. No login, no proxy, no API key.
 
+| At a glance | |
+|---|---|
+| **You give it** | A mode (operators, new entrants or satellites) and optional country, sector, purpose, orbit or maker filters |
+| **You get** | One row per operator (fleet, parent company, country, HQ, orbits, makers) or per satellite (full ownership chain) |
+| **Price** | $0.005 per run + $0.01 per operator, $0.001 per satellite (Free plan, lower on paid plans) |
+| **Speed** | All 16,156 active satellites in about 11 seconds |
+| **Needs** | Nothing: no login, no API key, no proxy |
+
 ## Why this and not a TLE scraper
 
 Orbit data (TLEs, passes) is free everywhere. Ownership is not:
@@ -215,6 +223,15 @@ Schedule Trigger (weekly)
   > Apify: Run actor and get dataset   { "mode": "operators", "search": ["Starlink", "Kuiper", "OneWeb", "Guowang", "Qianfan"] }
   > Google Sheets: append activeSatellites and launchedLast12Months with the date
 ```
+
+## For AI agents
+
+- **Actor:** `labrat011/satellite-operator-intelligence`
+- **Smallest input:** `{ "mode": "newEntrants" }`
+- **One row = one operator (`type: "operator"`) or one satellite (`type: "satellite"`).** Key fields: operators: `name`, `country`, `headquarters`, `parentCompany`, `activeSatellites`, `firstLaunch`; satellites: `name`, `noradId`, `operator`, `parentCompany`, `ownerChanged`, `orbit`.
+- **Billing:** `apify-actor-start` once per run, `operator` per operator row, `satellite` per satellite row. Cap spend with `maxItems` or a maximum cost per run.
+- **Run it:** `POST https://api.apify.com/v2/acts/labrat011~satellite-operator-intelligence/run-sync-get-dataset-items` with the input as the JSON body, or call it from the Apify MCP server.
+- **Done signal:** the run's status message reads `Saved N operators (GCAT data updated D). or Saved N satellites (...).`
 
 ## FAQ
 
