@@ -167,7 +167,7 @@ Pay per event:
 - **$0.01** per operator row (Operators and New entrants modes)
 - **$0.001** per satellite row (Satellites mode)
 
-Lower prices apply on higher Apify plans. Apify platform usage is billed separately to your account and is small: every run downloads the catalog once, about 27 MB.
+Lower prices apply on higher Apify plans. Apify platform usage is billed separately to your account and is tiny: 100 operators took 8 seconds and $0.00007; all 16,156 active satellites took 11 seconds and $0.00015.
 
 | You get | Actor cost |
 |---|---|
