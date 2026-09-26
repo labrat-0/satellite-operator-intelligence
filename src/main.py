@@ -22,10 +22,7 @@ COUNTRY_ALIASES = {"usa": "US", "united states": "US", "america": "US", "uk": "U
                    "united kingdom": "UK", "england": "UK", "china": "CN", "russia": "RU"}
 # Soviet-era satellites carry the SU country code; a Russia filter should include them.
 COUNTRY_EXTRA = {"RU": {"SU"}}
-
-
-class ChargeLimitReached(Exception):
-    pass
+BATCH = 500
 
 
 def _strings(v: Any) -> list[str]:
@@ -188,16 +185,16 @@ async def main() -> None:
             rows = rows[: cfg["max_items"]]
 
         saved, stopped = 0, ""
-        try:
-            for row in rows:
-                result = await Actor.push_data(row, charged_event_name=event)
-                if result.charged_count < 1 and result.event_charge_limit_reached:
-                    raise ChargeLimitReached
-                saved += 1
-                if result.event_charge_limit_reached:
-                    raise ChargeLimitReached
-        except ChargeLimitReached:
-            stopped = " Stopped at your maximum cost per run."
+        for i in range(0, len(rows), BATCH):
+            chunk = rows[i:i + BATCH]
+            # push_data saves only the rows that fit under the user's max charge and charges each one.
+            result = await Actor.push_data(chunk, charged_event_name=event)
+            if result.event_charge_limit_reached:
+                saved += result.charged_count
+                if saved < len(rows):
+                    stopped = " Stopped at your maximum cost per run."
+                break
+            saved += len(chunk)
 
         noun = "satellites" if event == SATELLITE_EVENT else "operators"
         summary = f"Saved {saved} {noun} (GCAT data updated {updated}).{stopped}"
