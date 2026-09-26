@@ -1,0 +1,15 @@
+{
+    "actorSpecification": 1,
+    "name": "satellite-operator-intelligence",
+    "title": "Satellite Operator Intelligence",
+    "description": "Who owns what in orbit. Every satellite operator with its active fleet, parent company after mergers, country, HQ, orbits and makers. Find new entrants for lead lists, or any satellite's ownership chain. Built on GCAT.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "defaultMemoryMbytes": 512,
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "./Dockerfile"
+}
