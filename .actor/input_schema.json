@@ -1,0 +1,204 @@
+{
+    "title": "Satellite Operator Intelligence",
+    "description": "Who owns what in orbit. Pick a mode, add filters if you like, run. Data from GCAT (J. McDowell, planet4589.org), refreshed on every run.",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "mode": {
+            "sectionCaption": "What to get",
+            "title": "Mode",
+            "type": "string",
+            "description": "Operators: one row per company or agency with its active fleet. New entrants: operators whose first satellite launched recently (lead lists). Satellites: one row per satellite with its full ownership chain.",
+            "enum": [
+                "operators",
+                "newEntrants",
+                "satellites"
+            ],
+            "enumTitles": [
+                "Operators and fleets",
+                "New entrants (first launch recently)",
+                "Satellites with ownership"
+            ],
+            "default": "operators"
+        },
+        "groupBy": {
+            "title": "Group operators by",
+            "type": "string",
+            "description": "Parent company rolls subsidiaries up (OneWeb into Eutelsat, Kuiper into Amazon). Operating unit keeps each licensee separate. Operators and New entrants modes.",
+            "enum": [
+                "parent",
+                "operator"
+            ],
+            "enumTitles": [
+                "Parent company",
+                "Operating unit"
+            ],
+            "default": "parent"
+        },
+        "newWithinMonths": {
+            "title": "New entrants: first launch within (months)",
+            "type": "integer",
+            "description": "New entrants mode: operators whose first satellite ever launched in this many months.",
+            "minimum": 1,
+            "maximum": 240,
+            "default": 24
+        },
+        "search": {
+            "sectionCaption": "Filters (all optional)",
+            "title": "Search names",
+            "type": "array",
+            "editor": "stringList",
+            "description": "Operator, parent, program or satellite names, for example: Starlink, Planet, Eutelsat, Iridium. In Satellites mode also NORAD or COSPAR IDs.",
+            "items": {
+                "type": "string"
+            }
+        },
+        "countries": {
+            "title": "Countries",
+            "type": "array",
+            "editor": "stringList",
+            "description": "Country of the operator or its parent. Names or codes: United States, China, Germany, UK, France, Japan, India.",
+            "items": {
+                "type": "string"
+            }
+        },
+        "sectors": {
+            "title": "Sectors",
+            "type": "array",
+            "editor": "select",
+            "description": "Business, civil government, defense and intelligence, or academic and non-profit.",
+            "items": {
+                "type": "string",
+                "enum": [
+                    "business",
+                    "civil",
+                    "defense",
+                    "academic"
+                ],
+                "enumTitles": [
+                    "Business (commercial)",
+                    "Civil government",
+                    "Defense and intelligence",
+                    "Academic and non-profit"
+                ]
+            }
+        },
+        "purposes": {
+            "title": "Satellite purposes",
+            "type": "array",
+            "editor": "select",
+            "description": "Only count satellites with these purposes.",
+            "items": {
+                "type": "string",
+                "enum": [
+                    "COM",
+                    "IMG",
+                    "IMG-R",
+                    "NAV",
+                    "MET",
+                    "MET-RO",
+                    "EOSCI",
+                    "SIG",
+                    "EW",
+                    "SCI",
+                    "AST",
+                    "TECH",
+                    "EDU",
+                    "SS",
+                    "GEOD",
+                    "INF",
+                    "CAL",
+                    "BIO",
+                    "MGRAV",
+                    "PLAN",
+                    "MISC"
+                ],
+                "enumTitles": [
+                    "Communications",
+                    "Imaging (optical)",
+                    "Imaging (radar)",
+                    "Navigation",
+                    "Meteorology",
+                    "Meteorology (radio occultation)",
+                    "Earth science",
+                    "Signals intelligence",
+                    "Missile early warning",
+                    "Science",
+                    "Astronomy",
+                    "Technology demo",
+                    "Education",
+                    "Human spaceflight",
+                    "Geodesy",
+                    "Infrastructure",
+                    "Calibration",
+                    "Life sciences",
+                    "Microgravity",
+                    "Deep space",
+                    "Miscellaneous"
+                ]
+            }
+        },
+        "orbits": {
+            "title": "Orbits",
+            "type": "array",
+            "editor": "select",
+            "description": "Only count satellites in these orbits.",
+            "items": {
+                "type": "string",
+                "enum": [
+                    "LEO",
+                    "MEO",
+                    "GEO",
+                    "HEO",
+                    "Other"
+                ],
+                "enumTitles": [
+                    "Low Earth orbit (LEO)",
+                    "Medium Earth orbit (MEO)",
+                    "Geostationary (GEO)",
+                    "Highly elliptical (HEO)",
+                    "Other (lunar, deep space)"
+                ]
+            }
+        },
+        "manufacturers": {
+            "title": "Built by (manufacturer search)",
+            "type": "array",
+            "editor": "stringList",
+            "description": "Only satellites built by these makers, for example: Airbus, Thales, Lanteris, Surrey, Blue Canyon. Find a manufacturer's customers with Operators mode.",
+            "items": {
+                "type": "string"
+            }
+        },
+        "launchedAfter": {
+            "title": "Launched on or after",
+            "type": "string",
+            "editor": "datepicker",
+            "description": "Only satellites launched on or after this date, for example 2025-01-01.",
+            "pattern": "^(\\d{4}(-\\d{2}(-\\d{2})?)?)?$"
+        },
+        "minActiveSatellites": {
+            "title": "Minimum active satellites",
+            "type": "integer",
+            "description": "Operators and New entrants modes: skip operators with fewer active satellites (after filters).",
+            "minimum": 1,
+            "default": 1
+        },
+        "includeInactive": {
+            "title": "Include inactive satellites",
+            "type": "boolean",
+            "description": "Satellites mode: also return dead, decayed or retired satellites.",
+            "default": false
+        },
+        "maxItems": {
+            "sectionCaption": "Limits",
+            "title": "Maximum results",
+            "type": "integer",
+            "description": "Stop after this many rows. 0 means no limit.",
+            "minimum": 0,
+            "default": 100,
+            "prefill": 20
+        }
+    },
+    "required": []
+}

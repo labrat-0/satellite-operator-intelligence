@@ -1,0 +1,101 @@
+{
+    "actorSpecification": 1,
+    "views": {
+        "operators": {
+            "title": "Operators",
+            "transformation": {
+                "fields": [
+                    "name",
+                    "country",
+                    "headquarters",
+                    "sector",
+                    "parentCompany",
+                    "activeSatellites",
+                    "launchedLast12Months",
+                    "firstLaunch",
+                    "latestLaunch"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "name": {
+                        "label": "Name"
+                    },
+                    "country": {
+                        "label": "Country"
+                    },
+                    "headquarters": {
+                        "label": "Headquarters"
+                    },
+                    "sector": {
+                        "label": "Sector"
+                    },
+                    "parentCompany": {
+                        "label": "Parent company"
+                    },
+                    "activeSatellites": {
+                        "label": "Active satellites"
+                    },
+                    "launchedLast12Months": {
+                        "label": "Launched last 12 months"
+                    },
+                    "firstLaunch": {
+                        "label": "First launch"
+                    },
+                    "latestLaunch": {
+                        "label": "Latest launch"
+                    }
+                }
+            }
+        },
+        "satellites": {
+            "title": "Satellites",
+            "transformation": {
+                "fields": [
+                    "name",
+                    "noradId",
+                    "operator",
+                    "parentCompany",
+                    "ownerChanged",
+                    "manufacturer",
+                    "orbit",
+                    "launchDate",
+                    "active"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "name": {
+                        "label": "Name"
+                    },
+                    "noradId": {
+                        "label": "NORAD ID"
+                    },
+                    "operator": {
+                        "label": "Operator"
+                    },
+                    "parentCompany": {
+                        "label": "Parent company"
+                    },
+                    "ownerChanged": {
+                        "label": "Owner changed"
+                    },
+                    "manufacturer": {
+                        "label": "Manufacturer"
+                    },
+                    "orbit": {
+                        "label": "Orbit"
+                    },
+                    "launchDate": {
+                        "label": "Launched"
+                    },
+                    "active": {
+                        "label": "Active"
+                    }
+                }
+            }
+        }
+    }
+}
