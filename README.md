@@ -1,3 +1,5 @@
+<img src="https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/wCP1WauwRX2Gr3Gir-actor-ffzSoxGQNw4PuH3kv-Ka4yFoeOPQ-satellite-operator-intelligence.png" alt="Satellite Operator Intelligence logo" width="120">
+
 # Satellite Operator Intelligence
 
 Who owns what in orbit. Get every satellite operator in the world with its **active fleet, parent company (after mergers), country, headquarters, orbits, purposes and satellite makers**. Find **new entrants** whose first satellite just launched, or look up **any satellite's full ownership chain**.
