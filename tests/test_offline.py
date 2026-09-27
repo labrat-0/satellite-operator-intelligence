@@ -1,11 +1,12 @@
 """Offline tests against real GCAT lines. Run: .venv/bin/python -m pytest -q tests"""
 
+import json
 from datetime import date
 from pathlib import Path
 
 from src.gcat import KEEP, parse_tsv, vague_date
 from src.main import clean_config, country_codes, select_rows
-from src.model import Orgs, build_satellites, months_ago, orbit_class
+from src.model import Orgs, build_satellites, months_ago, orbit_class, satellite_row
 
 FIX = Path(__file__).parent / "fixtures"
 TODAY = date(2026, 9, 26)
@@ -123,3 +124,28 @@ def test_sector_filter_uses_the_operator_in_operator_modes():
     assert rows and all(r["sector"] == "business" for r in rows)
     rows, _ = run({"mode": "operators", "sectors": ["defense"]})
     assert all(r["sector"] == "defense" for r in rows)
+
+
+def _sat(**kw):
+    row = {"JCAT": "S99999", "Type": "P", "Name": "Test", "Owner": "SPX", "Manufacturer": "SPX"}
+    return {**row, **kw}
+
+
+def test_infinite_apogee_becomes_null_and_rows_are_valid_json():
+    orgs = Orgs(load("orgs")[0])
+    [s] = build_satellites([_sat(Apogee="Inf", Perigee="200")], [], [], orgs)
+    row = satellite_row(s, orgs, None)
+    assert row["apogeeKm"] is None and row["perigeeKm"] == 200.0
+    json.dumps(row, allow_nan=False)
+
+
+def test_uncertain_owner_code_resolves_to_the_org():
+    orgs = Orgs(load("orgs")[0])
+    [s] = build_satellites([_sat(Owner="TSSKB?/SPX?", Manufacturer="SPX?")], [], [], orgs)
+    assert s["owner"] == "TSSKB" and s["coOwners"] == ["SPX"] and s["manufacturer"] == "SPX"
+    assert "?" not in satellite_row(s, orgs, None)["operator"]
+
+
+def test_search_aliases_find_guowang():
+    cfg, _ = clean_config({"search": ["Guowang"]})
+    assert cfg["search"] == ["guowang", "hwd"]

@@ -11,7 +11,7 @@ Built on GCAT, the General Catalog of Artificial Space Objects by Jonathan McDow
 | **You give it** | A mode (operators, new entrants or satellites) and optional country, sector, purpose, orbit or maker filters |
 | **You get** | One row per operator (fleet, parent company, country, HQ, orbits, makers) or per satellite (full ownership chain) |
 | **Price** | $0.005 per run + $0.01 per operator, $0.001 per satellite (Free plan, lower on paid plans) |
-| **Speed** | All 16,156 active satellites in about 11 seconds |
+| **Speed** | All 16,156 active satellites in about 8 seconds |
 | **Needs** | Nothing: no login, no API key, no proxy |
 
 ## Why this and not a TLE scraper
@@ -83,8 +83,8 @@ Orbit data (TLEs, passes) is free everywhere. Ownership is not:
 | `mode` | `operators`, `newEntrants` or `satellites`. Default `operators`. |
 | `groupBy` | `parent` (roll subsidiaries into the parent company) or `operator` (each operating unit). |
 | `newWithinMonths` | New entrants: first launch within this many months. Default 24. |
-| `search` | Operator, parent, program or satellite names. Satellites mode also matches NORAD and COSPAR IDs. |
-| `countries` | Country of the operator or its parent: names (`Germany`, `United States`, `China`) or codes. |
+| `search` | Operator, parent, program or satellite names. Satellites mode also matches NORAD and COSPAR IDs. Common constellation names work even where GCAT uses another program name (`Guowang` finds GCAT's `HWD`). |
+| `countries` | Country of the operator or its parent: names (`Germany`, `United States`, `China`) or codes. A foreign company appears when one of its operating units is in that country; use `groupBy: operator` to see only the local unit. |
 | `sectors` | `business`, `civil`, `defense`, `academic`. In the operator modes this is the operator's own sector. |
 | `purposes` | Purpose codes such as `COM`, `IMG`, `IMG-R`, `NAV`, `SIG`, `MET`. |
 | `orbits` | `LEO`, `MEO`, `GEO`, `HEO`, `Other`. |
@@ -177,7 +177,7 @@ Pay per event:
 - **$0.01** per operator row (Operators and New entrants modes)
 - **$0.001** per satellite row (Satellites mode)
 
-Lower prices apply on higher Apify plans. Apify platform usage is billed separately to your account and is tiny: 100 operators took 8 seconds and $0.00007; all 16,156 active satellites took 11 seconds and $0.00015.
+Lower prices apply on higher Apify plans. Apify platform usage is billed separately to your account and is small, almost all of it dataset writes: 100 operators took 4 seconds and about $0.0007; all 16,156 active satellites took 8 seconds and about $0.08.
 
 | You get | Actor cost |
 |---|---|

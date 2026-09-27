@@ -22,6 +22,8 @@ COUNTRY_ALIASES = {"usa": "US", "united states": "US", "america": "US", "uk": "U
                    "united kingdom": "UK", "england": "UK", "china": "CN", "russia": "RU"}
 # Soviet-era satellites carry the SU country code; a Russia filter should include them.
 COUNTRY_EXTRA = {"RU": {"SU"}}
+# Common names GCAT files under another program name (China's Guowang is program "HWD").
+SEARCH_ALIASES = {"guowang": ["hwd"], "hulianwang": ["hwd"]}
 BATCH = 500
 
 
@@ -38,13 +40,18 @@ def _int(v: Any, default: int) -> int:
         return default
 
 
+def search_terms(raw: list[str]) -> list[str]:
+    terms = [s.lower() for s in raw]
+    return terms + [a for t in terms for a in SEARCH_ALIASES.get(t, []) if a not in terms]
+
+
 def clean_config(raw: dict[str, Any]) -> tuple[dict[str, Any], str | None]:
     mode = raw.get("mode") or "operators"
     launched_after = (raw.get("launchedAfter") or "").strip()[:10] or None
     cfg = {
         "mode": mode,
         "group_by": "operator" if raw.get("groupBy") == "operator" else "parent",
-        "search": [s.lower() for s in _strings(raw.get("search"))],
+        "search": search_terms(_strings(raw.get("search"))),
         "countries": _strings(raw.get("countries")),
         "sectors": {SECTORS[s] for s in _strings(raw.get("sectors")) if s in SECTORS},
         "purposes": set(_strings(raw.get("purposes"))),

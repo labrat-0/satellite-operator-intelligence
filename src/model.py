@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from collections import Counter, defaultdict
 from datetime import date
 from typing import Any
@@ -132,10 +133,17 @@ def categories(raw: str) -> list[str]:
 
 
 def _num(v: str) -> float | None:
+    """GCAT number, or None. Escape trajectories have apogee "Inf", which JSON cannot carry."""
     try:
-        return float(v.rstrip("?"))
+        f = float(v.rstrip("?"))
     except (TypeError, ValueError):
         return None
+    return f if math.isfinite(f) else None
+
+
+def _codes(v: str) -> list[str]:
+    """Org codes from a GCAT "A/B" field. A trailing "?" marks an uncertain attribution, not a different code."""
+    return [c for c in (p.strip().rstrip("?") for p in (v or "").split("/")) if c]
 
 
 def build_satellites(satcat: list[dict[str, str]], psatcat: list[dict[str, str]],
@@ -148,10 +156,10 @@ def build_satellites(satcat: list[dict[str, str]], psatcat: list[dict[str, str]]
         if not s.get("Type", "").startswith("P"):
             continue
         p = extra.get(s["JCAT"], {})
-        owners = [c for c in (s.get("Owner") or "").split("/") if c]
+        owners = _codes(s.get("Owner", ""))
         owner = owners[0] if owners else ""
         chain = orgs.chain(owner) if owner else []
-        manu = (s.get("Manufacturer") or "").split("/")[0]
+        manu = (_codes(s.get("Manufacturer", "")) or [""])[0]
         sats.append({
             "jcat": s["JCAT"],
             "norad": s.get("Satcat") or "",
