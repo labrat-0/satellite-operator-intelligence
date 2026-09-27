@@ -182,7 +182,7 @@ Lower prices apply on higher Apify plans. Apify platform usage is billed separat
 | You get | Actor cost |
 |---|---|
 | Top 50 operators | about $0.51 |
-| 200 new entrants | about $2.01 |
+| 150 new entrants | about $1.51 |
 | 1,000 satellites | about $1.01 |
 
 Set a **Maximum cost per run** in the run options and the actor stops cleanly when it reaches it.
