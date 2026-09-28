@@ -107,11 +107,13 @@ Real rows from a run on 2026-09-26 (GCAT data of 2026-09-24).
   "type": "operator",
   "name": "Eutelsat SA",
   "shortName": "EutelsatSA",
+  "localName": null,
   "country": "France",
   "countryCode": "F",
   "headquarters": "Paris",
   "sector": "business",
   "parentCompany": null,
+  "parentCountry": null,
   "subsidiaries": [
     { "name": "Eutelsat One Web (Network Access Associates Ltd.)", "count": 652 },
     { "name": "Eutelsat Americas", "count": 3 }
@@ -233,7 +235,7 @@ Schedule Trigger (weekly)
 - **One row = one operator (`type: "operator"`) or one satellite (`type: "satellite"`).** Key fields: operators: `name`, `country`, `headquarters`, `parentCompany`, `activeSatellites`, `firstLaunch`; satellites: `name`, `noradId`, `operator`, `parentCompany`, `ownerChanged`, `orbit`.
 - **Billing:** `apify-actor-start` once per run, `operator` per operator row, `satellite` per satellite row. Cap spend with `maxItems` or a maximum cost per run.
 - **Run it:** `POST https://api.apify.com/v2/acts/labrat011~satellite-operator-intelligence/run-sync-get-dataset-items` with the input as the JSON body, or call it from the Apify MCP server.
-- **Done signal:** the run's status message reads `Saved N operators (GCAT data updated D). or Saved N satellites (...).`
+- **Done signal:** the run's status message reads `Saved N operators (GCAT data updated D).` or `Saved N satellites (GCAT data updated D).`
 
 ## FAQ
 
