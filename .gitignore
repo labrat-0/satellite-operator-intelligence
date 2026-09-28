@@ -60,3 +60,6 @@ fixtures/
 # NOT ignored, these are customer-facing product:
 #   workflows/   published workflow templates (n8n, Make, Zapier, MCP)
 #   examples/    published usage examples
+
+# Internal handoff notes live in private-docs
+HANDOFF.md
