@@ -2,9 +2,9 @@
 
 <a href="https://ratlabs.tech"><img src="https://cdn.jsdelivr.net/gh/labrat-0/satellite-operator-intelligence@53853ac1b556890e1f18005bfdc0b78cab508c93/.github/hero.svg" alt="Satellite Operator Intelligence: who owns what in orbit, beside a carved Atlantean figure" width="100%"></a>
 
-![python](https://img.shields.io/badge/python-data-24283b?style=for-the-badge&labelColor=1a1b26&color=24283b&logo=python&logoColor=7aa2f7)
-[![apify](https://img.shields.io/badge/apify-live_actor-24283b?style=for-the-badge&labelColor=1a1b26&color=24283b)](https://apify.com/labrat011/satellite-operator-intelligence)
-[![ratlabs](https://img.shields.io/badge/ratlabs-lab-24283b?style=for-the-badge&labelColor=1a1b26&color=24283b)](https://ratlabs.tech)
+![python](https://cdn.jsdelivr.net/gh/labrat-0/satellite-operator-intelligence@c9bfe2f8498e39af8e5108f4e549f732997086ae/.github/badges/python.svg)
+[![apify](https://cdn.jsdelivr.net/gh/labrat-0/satellite-operator-intelligence@c9bfe2f8498e39af8e5108f4e549f732997086ae/.github/badges/apify.svg)](https://apify.com/labrat011/satellite-operator-intelligence)
+[![ratlabs](https://cdn.jsdelivr.net/gh/labrat-0/satellite-operator-intelligence@c9bfe2f8498e39af8e5108f4e549f732997086ae/.github/badges/ratlabs.svg)](https://ratlabs.tech)
 
 </div>
 
