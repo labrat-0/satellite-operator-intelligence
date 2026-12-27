@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://ratlabs.tech"><img src="https://raw.githubusercontent.com/labrat-0/satellite-operator-intelligence/main/.github/ratlabs-banner.svg?v=202611290858" alt="RatLabs · Satellite Operator Intelligence" width="100%"></a>
+<a href="https://ratlabs.tech"><img src="https://cdn.jsdelivr.net/gh/labrat-0/satellite-operator-intelligence@53853ac1b556890e1f18005bfdc0b78cab508c93/.github/hero.svg" alt="Satellite Operator Intelligence: who owns what in orbit, beside a carved Atlantean figure" width="100%"></a>
 
 ![python](https://img.shields.io/badge/python-data-24283b?style=for-the-badge&labelColor=1a1b26&color=24283b&logo=python&logoColor=7aa2f7)
 [![apify](https://img.shields.io/badge/apify-live_actor-24283b?style=for-the-badge&labelColor=1a1b26&color=24283b)](https://apify.com/labrat011/satellite-operator-intelligence)
